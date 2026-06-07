@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía Real Para Emprender Desde Cero</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --negro: #0a0a0a;
+    --blanco: #f5f2ec;
+    --dorado: #c9a84c;
+    --dorado-claro: #e8c96a;
+    --gris: #6b6b6b;
+    --gris-claro: #1a1a1a;
+    --acento: #e85d26;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--negro);
+    color: var(--blanco);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 40px;
+    position: relative;
+    border-bottom: 1px solid #222;
+    background: radial-gradient(ellipse at 80% 20%, #1a1200 0%, var(--negro) 60%);
+  }
+
+  .hero::before {
+    content: 'EMPRENDER';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-15deg);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(80px, 20vw, 200px);
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 1px #1e1e1e;
+    pointer-events: none;
+    letter-spacing: -5px;
+    white-space: nowrap;
+  }
+
+  .hero-tag {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--dorado);
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 8vw, 88px);
+    font-weight: 900;
+    line-height: 1.0;
+    margin-bottom: 32px;
+    letter-spacing: -2px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--dorado);
+  }
+
+  .hero-desc {
+    max-width: 520px;
+    font-size: 16px;
+    color: #999;
+    line-height: 1.8;
+    margin-bottom: 48px;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--dorado);
+    color: var(--negro);
+    padding: 16px 32px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .hero-cta:hover {
+    background: var(--dorado-claro);
+    gap: 20px;
+  }
+
+  .hero-cta svg { transition: transform 0.3s; }
+  .hero-cta:hover svg { transform: translateX(4px); }
+
+  /* SECCIONES */
+  section {
+    padding: 80px 40px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-num {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--dorado);
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 32px;
+    letter-spacing: -1px;
+  }
+
+  h2 em { font-style: italic; color: var(--dorado); }
+
+  p { color: #bbb; margin-bottom: 20px; font-size: 16px; }
+
+  .divider {
+    width: 60px;
+    height: 2px;
+    background: var(--dorado);
+    margin: 40px 0;
+  }
+
+  /* CITA DESTACADA */
+  .quote-block {
+    border-left: 3px solid var(--dorado);
+    padding: 24px 32px;
+    margin: 40px 0;
+    background: #111;
+  }
+
+  .quote-block p {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(18px, 3vw, 26px);
+    font-style: italic;
+    color: var(--blanco);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .quote-block cite {
+    display: block;
+    margin-top: 12px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--dorado);
+    text-transform: uppercase;
+    font-style: normal;
+  }
+
+  /* CARDS */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2px;
+    margin: 40px 0;
+  }
+
+  .card {
+    background: #111;
+    padding: 32px;
+    border: 1px solid #1e1e1e;
+    transition: border-color 0.3s;
+  }
+
+  .card:hover { border-color: var(--dorado); }
+
+  .card-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: #1e1e1e;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .card h3 {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    color: var(--blanco);
+  }
+
+  .card p {
+    font-size: 14px;
+    color: #777;
+    margin: 0;
+  }
+
+  /* LISTA ESTILIZADA */
+  .styled-list {
+    list-style: none;
+    margin: 24px 0;
+  }
+
+  .styled-list li {
+    padding: 16px 0;
+    border-bottom: 1px solid #1a1a1a;
+    color: #bbb;
+    font-size: 15px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .styled-list li::before {
+    content: '→';
+    color: var(--dorado);
+    font-size: 14px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* HIGHLIGHT BOX */
+  .highlight {
+    background: linear-gradient(135deg, #1a1200, #0a0a0a);
+    border: 1px solid var(--dorado);
+    padding: 40px;
+    margin: 40px 0;
+  }
+
+  .highlight h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    margin-bottom: 16px;
+    color: var(--dorado);
+  }
+
+  /* PASO A PASO NUMERADO */
+  .step {
+    display: flex;
+    gap: 32px;
+    margin-bottom: 48px;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    font-weight: 900;
+    color: var(--dorado);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 80px;
+    text-align: right;
+    opacity: 0.3;
+  }
+
+  .step-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-bottom: 12px;
+    color: var(--blanco);
+  }
+
+  .step-content p { font-size: 15px; margin-bottom: 12px; }
+
+  .step-example {
+    background: #111;
+    border-left: 2px solid var(--acento);
+    padding: 16px 20px;
+    margin-top: 16px;
+    font-size: 13px;
+    color: #888;
+  }
+
+  .step-example strong {
+    color: var(--acento);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  /* SEPARADOR DE SECCIÓN */
+  .section-divider {
+    border: none;
+    border-top: 1px solid #1a1a1a;
+    margin: 0;
+  }
+
+  /* REDES SOCIALES */
+  .plataforma {
+    display: flex;
+    gap: 20px;
+    padding: 24px 0;
+    border-bottom: 1px solid #1a1a1a;
+    align-items: flex-start;
+  }
+
+  .plataforma-icon {
+    width: 44px;
+    height: 44px;
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+  }
+
+  .plataforma h4 {
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 6px;
+    color: var(--blanco);
+  }
+
+  .plataforma p { font-size: 13px; color: #777; margin: 0; }
+
+  .tag {
+    display: inline-block;
+    background: #1a1a1a;
+    color: var(--dorado);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    margin-right: 6px;
+    margin-top: 8px;
+  }
+
+  /* TABLA COMPARATIVA */
+  .tabla {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 32px 0;
+    font-size: 14px;
+  }
+
+  .tabla th {
+    background: #111;
+    color: var(--dorado);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 16px;
+    text-align: left;
+    font-weight: 500;
+    border-bottom: 2px solid var(--dorado);
+  }
+
+  .tabla td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #1a1a1a;
+    color: #bbb;
+    vertical-align: top;
+  }
+
+  .tabla tr:hover td { background: #0d0d0d; }
+
+  /* FRASE FINAL */
+  .cierre {
+    text-align: center;
+    padding: 100px 40px;
+    background: radial-gradient(ellipse at center, #1a1200 0%, var(--negro) 70%);
+    border-top: 1px solid #1a1a1a;
+  }
+
+  .cierre h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 7vw, 72px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 32px;
+    letter-spacing: -2px;
+  }
+
+  .cierre p { max-width: 560px; margin: 0 auto 40px; color: #777; }
+
+  .libros-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2px;
+    margin: 32px 0;
+  }
+
+  .libro {
+    background: #111;
+    padding: 24px;
+    border: 1px solid #1e1e1e;
+    text-align: left;
+  }
+
+  .libro-emoji { font-size: 32px; margin-bottom: 12px; }
+
+  .libro h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--blanco);
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+
+  .libro p { font-size: 12px; color: #555; margin: 0; }
+
+  /* FARQ BRAND */
+  .farq-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 6px;
+    color: var(--dorado);
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+
+  .farq-watermark {
+    position: fixed;
+    bottom: 28px;
+    right: 32px;
+    font-family: 'Playfair Display', serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    color: var(--dorado);
+    opacity: 0.25;
+    text-transform: uppercase;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  .farq-section-badge {
+    display: inline-block;
+    font-family: 'Playfair Display', serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    color: var(--dorado);
+    border: 1px solid var(--dorado);
+    padding: 5px 14px;
+    margin-bottom: 32px;
+    opacity: 0.7;
+  }
+
+  /* SECCIÓN NARRATIVA - LIBRO */
+  .narrativa-wrapper {
+    background: #0a0a0a;
+    border-top: 1px solid #1e1e1e;
+    border-bottom: 1px solid #1e1e1e;
+    padding: 80px 40px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .narrativa-wrapper::before {
+    content: '"';
+    position: absolute;
+    top: -40px;
+    left: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 280px;
+    color: #111;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .narrativa-header {
+    max-width: 860px;
+    margin: 0 auto 40px;
+    position: relative;
+  }
+
+  .narrativa-label {
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--dorado);
+    margin-bottom: 20px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .narrativa-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #222;
+  }
+
+  .narrativa-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    border: 1px solid var(--dorado);
+    color: var(--dorado);
+    padding: 12px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 8px;
+  }
+
+  .narrativa-toggle:hover {
+    background: var(--dorado);
+    color: var(--negro);
+  }
+
+  .narrativa-toggle .toggle-icon {
+    transition: transform 0.4s;
+    font-size: 14px;
+  }
+
+  .narrativa-toggle.open .toggle-icon {
+    transform: rotate(180deg);
+  }
+
+  /* LIBRO DE DOS PÁGINAS */
+  .libro-abierto {
+    display: none;
+    max-width: 1000px;
+    margin: 40px auto 0;
+    position: relative;
+  }
+
+  .libro-abierto.visible { display: block; }
+
+  /* Sombra del libro */
+  .libro-paginas {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    gap: 0;
+    background: #111;
+    border: 1px solid #222;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.6), inset 0 0 60px rgba(0,0,0,0.3);
+    position: relative;
+  }
+
+  /* Línea central del libro */
+  .libro-spine {
+    background: linear-gradient(to bottom, #2a2000, #c9a84c22, #2a2000);
+    width: 1px;
+    position: relative;
+  }
+
+  .libro-spine::before {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0; left: -3px;
+    width: 6px;
+    background: radial-gradient(ellipse at center, rgba(201,168,76,0.08) 0%, transparent 70%);
+  }
+
+  .libro-pagina {
+    padding: 48px 44px;
+    position: relative;
+  }
+
+  .libro-pagina:first-child {
+    background: linear-gradient(to right, #111 96%, #0d0d0d);
+  }
+
+  .libro-pagina:last-child {
+    background: linear-gradient(to left, #111 96%, #0d0d0d);
+  }
+
+  .libro-pagina p {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    line-height: 1.9;
+    color: #a09a8e;
+    margin-bottom: 16px;
+    font-weight: 300;
+    text-align: justify;
+  }
+
+  .libro-pagina p strong {
+    color: var(--blanco);
+    font-weight: 600;
+  }
+
+  .libro-pagina p em {
+    color: var(--dorado);
+    font-style: italic;
+  }
+
+  .libro-pagina .versiculo {
+    border-left: 2px solid var(--dorado);
+    padding: 10px 16px;
+    margin: 20px 0;
+    background: rgba(201,168,76,0.04);
+  }
+
+  .libro-pagina .versiculo p {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    font-style: italic;
+    color: #c9a84c;
+    margin: 0;
+    text-align: left;
+  }
+
+  .libro-pagina .keyword {
+    display: inline-block;
+    background: rgba(201,168,76,0.1);
+    color: var(--dorado);
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    margin: 2px 2px 8px;
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  .libro-num-pagina {
+    position: absolute;
+    bottom: 20px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #333;
+    font-weight: 400;
+  }
+
+  .libro-pagina:first-child .libro-num-pagina { left: 44px; }
+  .libro-pagina:last-child .libro-num-pagina { right: 44px; }
+
+  .libro-pagina .seccion-titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--dorado);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #1e1e1e;
+    opacity: 0.8;
+  }
+
+  .narrativa-firma {
+    max-width: 1000px;
+    margin: 32px auto 0;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .narrativa-firma::before {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--dorado);
+  }
+
+  .narrativa-firma span {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--dorado);
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  @media (max-width: 700px) {
+    .libro-paginas { grid-template-columns: 1fr; }
+    .libro-spine { display: none; }
+    .libro-pagina { padding: 32px 24px; }
+    .libro-pagina:first-child { background: #111; border-bottom: 1px solid #1e1e1e; }
+  }
+
+  @media (max-width: 600px) {
+    section { padding: 60px 24px; }
+    .hero { padding: 80px 24px; }
+    .step { flex-direction: column; gap: 8px; }
+    .step-num { font-size: 40px; width: auto; text-align: left; }
+    .card-grid { grid-template-columns: 1fr; }
+    .highlight { padding: 24px; }
+    .cierre { padding: 80px 24px; }
+    .narrativa { padding: 80px 24px; }
+    .farq-watermark { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- WATERMARK FARQ -->
+<div class="farq-watermark">FARQ</div>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="farq-brand" style="margin-bottom:32px;">FARQ</p>
+  <p class="hero-tag">Guía Práctica · Edición 2026</p>
+  <h1>Emprendé<br><em>desde cero.</em><br>Sin excusas.</h1>
+  <p class="hero-desc">Una guía real, sin filtros, para quienes quieren construir algo propio. Mentalidad, estrategia, ventas y presencia digital — todo lo que necesitás para dar el primer paso.</p>
+  <p style="font-size:13px; color: var(--dorado); letter-spacing:1px; margin-bottom:40px; max-width:480px; line-height:1.7; font-weight:400;">→ Te voy a mostrar cómo creo una empresa en <strong style="color:var(--blanco);">365 días sin inversión</strong>. Seguime y construyamos juntos ese negocio.</p>
+  <a class="hero-cta" href="#historia">
+    Empezar a leer
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  </a>
+</div>
+
+<!-- NARRATIVA / HISTORIA PERSONAL -->
+<div class="narrativa-wrapper" id="historia">
+  <div class="narrativa-header">
+    <div class="narrativa-label">Antes de empezar, te cuento una breve historia para cambiar la perspectiva</div>
+    <h2 style="font-family:'Playfair Display',serif; font-size:clamp(28px,4vw,44px); font-weight:900; letter-spacing:-1px; line-height:1.1; margin-bottom:16px;">
+      Las llaves que<br><em style="color:var(--dorado)">nadie te enseña.</em>
+    </h2>
+    <p style="color:#666; font-size:14px; max-width:500px; margin-bottom:32px;">Todo lo que viví, aprendí y apliqué en años de emprender — antes de cualquier estrategia o plan de negocio.</p>
+    <button class="narrativa-toggle" onclick="toggleLibro(this)">
+      Abrir historia completa <span class="toggle-icon">▼</span>
+    </button>
+  </div>
+
+  <div class="libro-abierto" id="libroAbierto">
+    <div class="libro-paginas">
+
+      <!-- PÁGINA IZQUIERDA -->
+      <div class="libro-pagina">
+        <div class="seccion-titulo">Parte I · El punto de partida</div>
+
+        <p>Antes de hablar de negocios, dinero o estrategias, quiero que te hagas una pregunta que puede cambiar el rumbo de tu vida: <strong>¿Qué es lo que realmente querés ser?</strong> Parece simple, pero la mayoría de las personas nunca se detiene a responderla de verdad. ¿Querés ser millonario? ¿Empresario? ¿Emprendedor? ¿Tener tu propio negocio? ¿Convertirte en un profesional, en un artista, en un deportista? Todo comienza ahí. Porque hasta que no definas con claridad quién querés ser, va a ser muy difícil construir un camino para llegar hasta allí.</p>
+
+        <p>Yo aprendí esto con el tiempo. Desde chico había algo dentro de mí que era diferente. Mientras otros simplemente jugaban, yo ya sentía curiosidad por vender. Vendía pulseras de hilo, celulares, cualquier cosa que pudiera generar una oportunidad. En la iglesia me daban rifas y productos para distintas causas y yo disfrutaba salir a ofrecerlos. En aquel momento no sabía que eso se llamaba emprender. Simplemente me gustaba. Había algo en mí que disfrutaba crear, intercambiar valor y ver resultados.</p>
+
+        <p>Con los años ese deseo fue creciendo. Empecé a observar a personas que tenían la vida que yo admiraba: empresarios que manejaban su tiempo, viajaban por el mundo, construían empresas y ayudaban a otros. Y recuerdo haber pensado muchas veces: <em>"Esa es la vida que quiero para mí."</em> Quería vivir en otros países, conocer culturas diferentes, aprender idiomas, tener mis propios negocios y ayudar a muchas personas a lograr lo mismo. Lo más increíble es que hoy muchas de esas cosas forman parte de mi realidad. No porque tuve suerte. Sino porque un día decidí comenzar.</p>
+
+        <p>Entonces viene la siguiente pregunta: <strong>¿qué te gusta hacer?</strong> ¿En qué actividad te imaginas trabajando todos los días? A veces encontrarás un negocio relacionado con lo que amás. Otras veces encontrarás una oportunidad y aprenderás a amar el proceso. Ambas opciones son válidas. <strong>Este es el quinto negocio que emprendo</strong>, y cada proyecto me enseñó algo nuevo. Cada experiencia me acercó un poco más a la vida que soñaba construir.</p>
+
+        <p>Y si todavía no sabés por dónde empezar, acá va un recurso que tenés gratis en tu celular: abrí ChatGPT o Claude y pedile que te haga cinco preguntas para descubrir qué tipo de negocio podría ser ideal para vos — qué disfrutás hacer, a quién querías ayudar, qué problemas ves sin resolver, qué habilidades tenés aunque no las valores, y cuánto tiempo o dinero estás dispuesto a invertir. Con esas respuestas, pedile que te diga en qué industrias encajan esos temas, cuáles tienen mayor crecimiento hoy y cómo podrías armar un negocio dentro de ese espacio. La claridad no llega sola. Hay que buscarla.</p>
+
+        <p>Por eso hay una regla que cambió mi forma de pensar: <em>tenés que empezar.</em> Con lo que tengas. Donde estés. Como puedas. Porque no existe ninguna posibilidad de que lo que imaginás suceda si nunca tomás acción.</p>
+
+        <div class="versiculo">
+          <p>"Las emociones generan pensamientos. Los pensamientos generan acciones. Y las acciones generan resultados." — Los Secretos de la Mente Millonaria</p>
+        </div>
+
+        <p>Tus resultados actuales son consecuencia directa de las acciones que tomaste hasta hoy. Por eso, una vez que tenés más o menos claro quién querés ser, hay algo fundamental que comprender: <strong>los negocios no existen para vender — existen para resolver problemas.</strong> La clave está en poner al cliente en el centro. Sin clientes no hay empresa, no hay crecimiento, no hay negocio. Observá tu entorno. ¿Qué problema podés resolver? ¿Qué le está faltando a las personas de tu ciudad? Las oportunidades están en todas partes para quien aprende a mirar.</p>
+
+        <p>Y recordá: no necesitás inventar algo revolucionario. Muchas veces el modelo de negocio ya existe, ya fue probado, ya funciona. Simplemente hacélo a tu manera, con tu personalidad, con tu marca, con tu visión. Un arquitecto amigo me dijo algo que jamás olvidé: <em>"No se maten pensando en inventar algo que no existe. Casi todo ya está inventado."</em> Tenía razón. Sin embargo, si alguna vez tenés una idea que te haga sentir que puede funcionar, hacela. El precio de vivir preguntándote "¿qué habría pasado?" es demasiado alto.</p>
+
+        <div class="libro-num-pagina">Pág. 1</div>
+      </div>
+
+      <!-- LOMO -->
+      <div class="libro-spine"></div>
+
+      <!-- PÁGINA DERECHA -->
+      <div class="libro-pagina">
+        <div class="seccion-titulo">Parte II · Las habilidades que nadie te enseña</div>
+
+        <p>Con el tiempo descubrí algo que pocas personas entienden al principio: no importa qué negocio tengas, cuánto dinero tengas ni cuántos conocimientos hayas acumulado. Si no desarrollás ciertas habilidades, tarde o temprano vas a encontrar un límite. Y una de esas habilidades, quizás la más importante de todas, es <strong>aprender a vender.</strong></p>
+
+        <p>Durante mucho tiempo escuché personas decir: "Yo no sirvo para vender", "me da vergüenza ofrecer algo." Pero la realidad es que todos vendemos constantemente. Cuando vas a una entrevista laboral te estás vendiendo. Cuando conocés a alguien que te gusta te estás vendiendo. La diferencia es que algunos lo hacen conscientemente y otros no. La mayoría cree que vender es convencer. Pero no. <em>Vender es ayudar.</em> Y todo comienza perdiendo el miedo — el miedo a preguntar, a ofrecer, a escuchar un "no". Porque muchas veces una venta empieza simplemente con una pregunta: "¿Te interesa?" Nada más. Después viene lo más importante: escuchar. Cuando realmente escuchás a una persona, empezás a entender qué necesita. Y cuando entendés qué necesita, podés ayudarla.</p>
+
+        <p>Con los años también aprendí que el éxito comienza mucho antes que el negocio. Comienza en la mente. <em>Success begins with control of the mind.</em> Ser empresario no es solamente tener una empresa — es una forma diferente de observar el mundo. Mientras algunos ven problemas, otros ven oportunidades. Mientras algunos esperan condiciones perfectas, otros comienzan con lo que tienen. Y ahí aparece la diferencia entre los que logran sus objetivos y los que no: <strong>la acción.</strong> Las ideas por sí solas no cambian vidas. La acción sí.</p>
+
+        <p>Otra herramienta que transformó mi vida fue aprender a escribir mis objetivos. No lo que quería tener en el futuro — sino como si ya estuviera ocurriendo. Porque nuestra mente funciona de una manera muy particular: cuando decís "algún día tendré mi empresa", la mente lo guarda en una carpeta llamada "algún día" que nunca llega. Pero cuando escribís <em>"Tengo una empresa en crecimiento. Atraigo clientes todos los meses"</em>, tu mente empieza a buscar oportunidades alineadas con esa visión. Escribí tus metas. Léelas todos los días. Hacé que formen parte de tu identidad.</p>
+
+        <div class="versiculo">
+          <p>Habacuc 2:2 — "Escribe la visión y declárala claramente, para que corra el que la lea."</p>
+        </div>
+
+        <p>Y no puedo dejar de mencionar tu entorno. Somos el promedio de las personas con las que más tiempo compartimos. Si te rodeás de personas que hablan de crecimiento, empezás a pensar en crecimiento. Cuidá tu entorno como cuidas una inversión valiosa — puede acelerar tus resultados o retrasarlos durante años.</p>
+
+        <p>Antes de terminar quiero hablarte de algo que para mí fue determinante: <strong>la fe.</strong> Durante años busqué respuestas en libros, cursos y personas exitosas. Pero hubo algo que transformó mi vida más que cualquier estrategia: poner mis planes en manos de Dios. La fe no consiste en quedarse esperando — consiste en avanzar incluso cuando todavía no podés ver el resultado. En seguir adelante cuando las puertas se cierran, cuando aparecen los obstáculos, cuando todo parece indicar que debés rendirte. Porque muchas veces los momentos difíciles no son castigos. Son pruebas.</p>
+
+        <div class="versiculo">
+          <p>Mateo 6:33 — "Busquen primeramente el reino de Dios y su justicia, y todas estas cosas les serán añadidas."</p>
+        </div>
+
+        <p>Un amigo empresario me dijo: <em>"Comenzá con lo que tengas y las herramientas aparecerán en el camino."</em> Tenía razón. Otro amigo, ya retirado y viviendo una vida que muchos sueñan, me dijo: <em>"A la suerte hay que ayudarla."</em> Y también tenía razón. Porque si la suerte existe, siempre encuentra trabajando a quienes están preparados. Pero personalmente prefiero pensar que las oportunidades llegan cuando nos convertimos en la persona capaz de recibirlas.</p>
+
+        <p>Por eso escribí esta guía. Porque sé que muchas personas tienen sueños enormes pero todavía no dieron el primer paso. No esperes sentirte listo. No esperes el momento perfecto. No esperes tener todas las respuestas. <strong>Comenzá. Con lo que tenés. Donde estás. Como podés.</strong> Porque el tiempo va a pasar igual. Y dentro de algunos años podrás mirar hacia atrás y agradecer haber empezado hoy.</p>
+
+        <p style="color:var(--dorado); font-style:italic; font-family:'Playfair Display',serif; font-size:14px;">No creo en la suerte. Creo en Dios. Y creo en mí.</p>
+
+        <div class="libro-num-pagina">Pág. 2</div>
+      </div>
+
+    </div><!-- fin libro-paginas -->
+
+    <div class="narrativa-firma">
+      <span>FARQ · Emprendedor en curso</span>
+    </div>
+  </div><!-- fin libro-abierto -->
+</div>
+
+<script>
+function toggleLibro(btn) {
+  const libro = document.getElementById('libroAbierto');
+  libro.classList.toggle('visible');
+  btn.classList.toggle('open');
+  const icon = btn.querySelector('.toggle-icon');
+  btn.querySelector('.toggle-icon').textContent = libro.classList.contains('visible') ? '▲' : '▼';
+  if (libro.classList.contains('visible')) {
+    setTimeout(() => libro.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+  }
+}
+</script>
+
+<hr class="section-divider">
+
+<!-- INTRO -->
+<section id="inicio">
+  <p class="section-num">Introducción</p>
+  <h2>Antes de arrancar,<br><em>definí quién querés ser.</em></h2>
+  <p>Antes de hablar de estrategias, negocios o dinero, hay algo más importante: saber qué querés construir con tu vida. ¿Querés ser empresario? ¿Emprendedor? ¿Profesional independiente? ¿Artista? ¿Deportista? Hasta que no tengas eso claro, cualquier plan va a ser inconsistente.</p>
+  <p>No es un ejercicio filosófico — es la base de todo. El mundo responde a lo que transmitís. Si no tenés una dirección, el universo te va a dar lo que te venga. Y generalmente eso no es lo que soñabas.</p>
+
+  <div class="quote-block">
+    <p>"Las emociones generan pensamientos, los pensamientos generan acciones, y las acciones generan resultados."</p>
+    <cite>Los Secretos de la Mente Millonaria — T. Harv Eker</cite>
+  </div>
+
+  <p>Una vez que sabés quién querés ser, la siguiente pregunta es: <strong style="color:var(--blanco)">¿qué te apasiona?</strong> No siempre el negocio nace de la pasión — a veces surge de una oportunidad y la pasión se construye. Pero en algún momento, eso que hacés tiene que encenderte. Porque la pasión es el combustible que te lleva a lugares que la razón sola nunca podría imaginar.</p>
+</section>
+
+<hr class="section-divider">
+
+<!-- MENTALIDAD -->
+<section>
+  <p class="section-num">01 · Mentalidad</p>
+  <h2>El emprendedor:<br><em>quién es de verdad.</em></h2>
+  <p>Ser empresario no es un título que alguien te da. Es una forma de ver el mundo. Mientras otros ven problemas, vos ves oportunidades. Mientras otros esperan el momento perfecto, vos empezás con lo que tenés.</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-num">01</div>
+      <h3>Visión</h3>
+      <p>Capacidad de imaginar el futuro con convicción. "De acá a 10 años esto va a ser algo grande" — y lo creés de verdad.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">02</div>
+      <h3>Resolutivo</h3>
+      <p>Con lo que tenga, como pueda, pero lo resuelve. El emprendedor ama resolver problemas porque sabe que ahí está el valor.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">03</div>
+      <h3>Creatividad</h3>
+      <p>Escucha esa voz interior que trae ideas y no lo deja dormir. La creatividad no se espera — se cultiva todos los días.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">04</div>
+      <h3>Resiliencia</h3>
+      <p>Se levanta después de cada golpe. No pone excusas. Trabaja los fines de semana si hay que hacerlo. Es una pelea constante por mejorar.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">05</div>
+      <h3>Liderazgo</h3>
+      <p>Se destaca por su carácter. Dirige personas, asume riesgos, cumple compromisos. Otros lo siguen naturalmente.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">06</div>
+      <h3>Fe</h3>
+      <p>Esa convicción profunda de que lo va a lograr. No fe ciega — fe con acción. Avanzar sin saber qué va a pasar, pero sabiendo que va a funcionar.</p>
+    </div>
+  </div>
+
+  <div class="highlight">
+    <h3>El poder de la mente subconsciente</h3>
+    <p style="color:#aaa; margin-bottom:16px;">Tu mente subconsciente no distingue el futuro del presente. Si decís "voy a ser exitoso", archiva eso en una carpeta llamada "futuro" que nunca llega. Tenés que programarla en tiempo presente:</p>
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+      <div style="background:#0a0a0a; padding:16px; border: 1px solid #2a1a1a;">
+        <p style="font-size:11px; color:#c44; letter-spacing:2px; text-transform:uppercase; margin-bottom:8px;">❌ Incorrecto</p>
+        <p style="color:#666; font-size:14px; margin:0;">"Voy a conseguir clientes."<br>"Algún día voy a tener mi empresa."</p>
+      </div>
+      <div style="background:#0a0a0a; padding:16px; border: 1px solid #1a2a1a;">
+        <p style="font-size:11px; color:var(--dorado); letter-spacing:2px; text-transform:uppercase; margin-bottom:8px;">✓ Correcto</p>
+        <p style="color:#aaa; font-size:14px; margin:0;">"Atraigo y cierro contratos con clientes."<br>"Mi empresa crece y genera valor."</p>
+      </div>
+    </div>
+  </div>
+
+  <p style="color:#777; font-size:14px; text-align:center; font-style:italic;">"Escribe la visión y grábala en unas tablas, para que corra el que lea en ella." — Habacuc 2:2</p>
+</section>
+
+<hr class="section-divider">
+
+<!-- ENTORNO -->
+<section>
+  <p class="section-num">02 · Entorno</p>
+  <h2>Sos el promedio de<br><em>las 5 personas</em> con las<br>que más te juntás.</h2>
+  <p>Esta es una de las verdades más incómodas del crecimiento: tu entorno define tu techo. No importa cuántas afirmaciones positivas hagas si después te rodeás de personas que hablan mal de los que triunfan, que se quejan de todo, que no tienen hambre.</p>
+  <p>Buscá personas que ya estén donde querés llegar. Aprendé de ellos. Seguílos. Si no los tenés cerca, encontralos en libros, podcasts, contenido digital. Hoy no hay excusa para no acceder a las mejores mentes del mundo.</p>
+
+  <div class="quote-block">
+    <p>"Si tu entorno está hablando de negocios, vos vas a ser el próximo emprendiendo."</p>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- IDEA DE NEGOCIO -->
+<section>
+  <p class="section-num">03 · La Idea</p>
+  <h2>No necesitás<br>una idea<br><em>millonaria.</em></h2>
+  <p>El error más común: pensar que necesitás inventar algo revolucionario. La realidad es que la mayoría de los negocios exitosos no inventaron nada — lo hicieron mejor, más rápido, más barato o con más personalidad.</p>
+
+  <div class="highlight">
+    <h3>La pregunta que vale millones:</h3>
+    <p style="color:#aaa; font-size:18px; font-family: 'Playfair Display', serif; font-style:italic;">¿Qué problema puedo resolver mejor que nadie en mi zona?</p>
+  </div>
+
+  <ul class="styled-list">
+    <li>¿Qué le molesta a la gente todos los días pero nadie resuelve bien?</li>
+    <li>¿Qué servicio existe en grandes ciudades pero no en tu zona?</li>
+    <li>¿Qué tarda mucho tiempo o es demasiado caro?</li>
+    <li>¿Qué necesitan los negocios de tu ciudad que nadie está ofreciendo?</li>
+    <li>¿Qué habilidad tenés que otros pagarían por tener?</li>
+  </ul>
+
+  <div class="step-example">
+    <strong>Ejemplos reales</strong>
+    No hay nadie que haga envíos en tu ciudad → servicio de mensajería local.<br>
+    Los negocios no venden en redes → agencia de marketing para pymes.<br>
+    Las personas no tienen tiempo de cocinar → viandas semanales con descuento por volumen.<br>
+    Los profesionales no saben mostrarse online → personal branding y contenido digital.
+  </div>
+
+  <div class="quote-block">
+    <p>"No se maten pensando en cosas que aún no existen. Hay un camino más fácil: ya está todo inventado."</p>
+    <cite>Consejo de un Arquitecto</cite>
+  </div>
+
+  <p>Usá IA para validar y desarrollar tu idea. Contale a ChatGPT o Claude tu negocio, tu cliente, el problema que resolvés, cuánto querés cobrar y pedile un plan de negocio, estrategia de marketing y estructura de precios. La IA acelera en semanas lo que antes llevaba meses.</p>
+</section>
+
+<hr class="section-divider">
+
+<!-- PASO A PASO -->
+<section>
+  <p class="section-num">04 · Paso a Paso</p>
+  <h2>La guía real para<br><em>arrancar desde cero.</em></h2>
+
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <h3>Definí tu idea y validala sin gastar dinero</h3>
+      <p>Antes de invertir un peso, probá si la gente realmente pagaría por lo que ofrecés. Hacé una publicación en Instagram, mandá mensajes por WhatsApp, hablá con conocidos. La validación es gratis.</p>
+      <div class="step-example">
+        <strong>Cómo validar en 48hs</strong>
+        Publicá una oferta simple: "Ofrezco [servicio] por [precio]. Escribime si te interesa." Si 3 personas responden, tenés un negocio. Si nadie responde, ajustá la propuesta.
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      <h3>Creá una presencia mínima viable</h3>
+      <p>No necesitás una página web perfecta ni un logo profesional para empezar. Necesitás poder ser encontrado y generar confianza.</p>
+      <div class="step-example">
+        <strong>Mínimo para empezar</strong>
+        Perfil de Instagram con foto real + bio clara + 3 publicaciones explicando qué hacés y para quién. WhatsApp Business con descripción y catálogo. Eso es suficiente para los primeros clientes.
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-content">
+      <h3>Creá tu marca desde cero</h3>
+      <p>Tu marca es la primera impresión que deja tu negocio. No necesitás gastar una fortuna — hoy podés construir una identidad visual profesional con herramientas gratuitas o de bajo costo en cuestión de horas.</p>
+
+      <div class="step-example">
+        <strong>Nombre</strong>
+        Tiene que ser corto, fácil de recordar, fácil de pronunciar y disponible en redes. Probá combinaciones de tu nombre, iniciales, o palabras relacionadas a tu servicio. Usá IA (ChatGPT o Claude) con el prompt: "Dame 10 nombres de marca para un negocio de [rubro], que sean cortos, modernos y disponibles en Instagram."
+      </div>
+
+      <div class="step-example" style="margin-top:12px;">
+        <strong>Logo e Identidad Visual con IA</strong>
+        Con Canva (gratis) podés crear tu logo, tarjetas, plantillas para redes y todo lo que necesitás. Con Looka, Adobe Express o Brandmark obtenés logos generados por IA en minutos. Elegí 2 colores + 1 tipografía y usá ese sistema en todo — consistencia es lo que crea marca.
+      </div>
+
+      <div class="step-example" style="margin-top:12px;">
+        <strong>Armá tus redes en un día</strong>
+        Instagram Business · WhatsApp Business · Facebook Page. En cada una: foto de perfil con tu logo, bio que explique QUÉ hacés y PARA QUIÉN, link de contacto directo. No necesitás nada más para empezar a conseguir clientes.
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">4</div>
+    <div class="step-content">
+      <h3>Armá tu esquema de trabajo y plan de acción</h3>
+      <p>Sin estructura, el negocio funciona por impulso — y los negocios por impulso no duran. Antes de buscar clientes, definí cómo vas a trabajar: qué ofrecés exactamente, cómo lo entregás, en cuánto tiempo, a qué precio y qué necesita el cliente para empezar.</p>
+
+      <div class="step-example">
+        <strong>Tu plan de acción básico (hacelo hoy)</strong>
+        1. Definí tu servicio o producto en una oración. 2. Fijá tu precio (cobrás por hora, por proyecto o suscripción mensual). 3. Creá un proceso simple: cómo entra el cliente, qué recibe, cómo lo entregás, cómo cobrarás. 4. Usá IA para pedirle un plan de negocio básico para tu idea — te va a ahorrar semanas de trabajo. 5. Anotalo todo. Lo que no está escrito, no existe.
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">5</div>
+    <div class="step-content">
+      <h3>Aprendé a vender</h3>
+      <p>El mayor error de los emprendedores: saber hacer el trabajo pero no saber venderlo. Vender no es manipular — es comunicar el valor que tenés para resolver el problema de alguien.</p>
+      <div class="step-example">
+        <strong>La fórmula simple de ventas</strong>
+        Escuchá qué necesita tu cliente → mostrá cómo lo podés resolver → hacé la propuesta → pedí una decisión. No hay más magia que esa.
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">6</div>
+    <div class="step-content">
+      <h3>Conseguí los primeros 3 clientes</h3>
+      <p>Los primeros clientes no van a venir solos. Tenés que salir a buscarlos. Mandá mensajes, ofrecé resultados, pedí referencias. Una vez que tenés 3 clientes satisfechos, ellos van a traerte más.</p>
+      <div class="step-example">
+        <strong>De 0 a 3 clientes</strong>
+        Lista de 20 personas que podrían necesitar tu servicio. Mandales un mensaje personalizado (no masivo). Ofrecé el primer trabajo a precio reducido a cambio de un testimonio. Ese testimonio vale más que cualquier publicidad.
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">7</div>
+    <div class="step-content">
+      <h3>Sistematizá lo que funciona</h3>
+      <p>Cuando encontrás algo que funciona — una red social que trae clientes, un tipo de contenido que genera consultas, un mensaje que convierte — hacé más de eso. No cambies lo que funciona hasta entender bien por qué funciona.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">8</div>
+    <div class="step-content">
+      <h3>Formalizá cuando sea necesario</h3>
+      <p>Podés empezar informal mientras validás. Pero cuando los clientes te piden factura, cuando los ingresos son constantes y cuando empezás a tener empleados, es momento de formalizar. Monotributo, autónomo, MEI según tu país. Y contratá un buen contador — te evita problemas y te ahorra más de lo que cuesta.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- REDES SOCIALES -->
+<section>
+  <p class="section-num">05 · Presencia Digital</p>
+  <h2>Hoy, si no estás<br>en internet,<br><em>no existís.</em></h2>
+  <p>Las redes sociales no son opcionales para un negocio moderno. Son el lugar donde tus clientes te buscan, te evalúan y deciden si confiar en vos antes de darte un peso. Tu presencia digital es tu primera impresión, tu currículum y tu cartera de clientes al mismo tiempo.</p>
+  <p>Pero no se trata de estar en todas las redes — se trata de elegir bien y aparecer con consistencia y autenticidad. La gente compra personas antes que productos.</p>
+
+  <div class="plataforma">
+    <div class="plataforma-icon">📸</div>
+    <div>
+      <h4>Instagram</h4>
+      <p>La red más importante para negocios visuales, servicios personales y marca personal. Usá Reels para alcance, Stories para cercanía y el Feed para credibilidad. Mostrá procesos, resultados, tu historia real.</p>
+      <span class="tag">Marca personal</span>
+      <span class="tag">Servicios</span>
+      <span class="tag">Portfolio</span>
+    </div>
+  </div>
+
+  <div class="plataforma">
+    <div class="plataforma-icon">🎵</div>
+    <div>
+      <h4>TikTok</h4>
+      <p>El mayor alcance orgánico disponible hoy. Un video puede llegar a millones sin pagar publicidad. Ideal para mostrar tu conocimiento, humanizar tu marca y llegar a audiencias nuevas. No necesitás bailar — necesitás valor y autenticidad.</p>
+      <span class="tag">Alcance masivo</span>
+      <span class="tag">Educación</span>
+      <span class="tag">Viralidad</span>
+    </div>
+  </div>
+
+  <div class="plataforma">
+    <div class="plataforma-icon">💼</div>
+    <div>
+      <h4>LinkedIn</h4>
+      <p>Imprescindible si tu cliente es una empresa o profesional. Acá se cierran negocios B2B, se generan alianzas y se construye reputación profesional. Un perfil bien trabajado puede abrirte puertas que ningún CV puede.</p>
+      <span class="tag">B2B</span>
+      <span class="tag">Networking</span>
+      <span class="tag">Consultoría</span>
+    </div>
+  </div>
+
+  <div class="plataforma">
+    <div class="plataforma-icon">💬</div>
+    <div>
+      <h4>WhatsApp Business</h4>
+      <p>Tu canal de ventas más poderoso y cercano. Configurá respuestas automáticas, creá un catálogo de productos/servicios, usá listas de difusión segmentadas. La gente compra donde se siente cómoda — y WhatsApp es el lugar más cómodo que existe.</p>
+      <span class="tag">Ventas directas</span>
+      <span class="tag">Atención al cliente</span>
+      <span class="tag">Seguimiento</span>
+    </div>
+  </div>
+
+  <div class="plataforma">
+    <div class="plataforma-icon">📘</div>
+    <div>
+      <h4>Facebook + Marketplace</h4>
+      <p>Todavía fundamental para negocios locales, grupos de la comunidad y ventas de productos físicos. El Marketplace de Facebook sigue siendo una de las plataformas con mayor intención de compra — y es completamente gratuita.</p>
+      <span class="tag">Negocios locales</span>
+      <span class="tag">Productos físicos</span>
+      <span class="tag">Comunidades</span>
+    </div>
+  </div>
+
+  <div class="highlight" style="margin-top:40px;">
+    <h3>Qué publicar para vender sin que parezca que estás vendiendo</h3>
+    <ul class="styled-list" style="margin:0;">
+      <li>Tu historia: cómo empezaste, qué obstáculos superaste, qué aprendiste.</li>
+      <li>Resultados concretos de clientes (con permiso): "este negocio pasó de X a Y".</li>
+      <li>Proceso de trabajo: que la gente vea cómo trabajás antes de contratarte.</li>
+      <li>Errores que cometiste y qué aprendiste — esto genera una confianza brutal.</li>
+      <li>Consejos útiles de tu área: posicionarte como referente en tu nicho.</li>
+      <li>Testimonios y reseñas: la prueba social vende más que cualquier argumento.</li>
+    </ul>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- SERVICIOS PROFESIONALES ONLINE -->
+<section>
+  <p class="section-num">06 · Servicios & Consultoría Online</p>
+  <h2>Vendé tu<br>conocimiento<br><em>sin límites geográficos.</em></h2>
+  <p>Si sos profesional — diseñador, coach, contador, nutricionista, psicólogo, consultor, marketer, programador — tenés algo que vale más de lo que creés: conocimiento y experiencia. Y hoy podés venderlo en todo el mundo desde tu computadora.</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-num" style="font-size:32px;">🎯</div>
+      <h3>Consultoría Online</h3>
+      <p>Sesiones 1 a 1 por Zoom o Meet. Cobrás por hora o por proyecto. Bajo costo, alta rentabilidad. Ideal para arrancar sin inversión.</p>
+    </div>
+    <div class="card">
+      <div class="card-num" style="font-size:32px;">📊</div>
+      <h3>Asesoramiento por Objetivos</h3>
+      <p>Trabajás con el cliente durante semanas o meses para llegar a un resultado específico. Precio más alto, relación más profunda.</p>
+    </div>
+    <div class="card">
+      <div class="card-num" style="font-size:32px;">🔄</div>
+      <h3>Seguimiento y Mentoría</h3>
+      <p>Acompañamiento continuo por WhatsApp, sesiones mensuales, revisión de avances. Suscripción mensual = ingreso recurrente y predecible.</p>
+    </div>
+    <div class="card">
+      <div class="card-num" style="font-size:32px;">📚</div>
+      <h3>Cursos y Formaciones</h3>
+      <p>Grabás una vez, vendés infinitas veces. Plataformas como Hotmart, Teachable o Gumroad te permiten vender cursos digitales de forma automática.</p>
+    </div>
+  </div>
+
+  <div class="step-example" style="margin-top:32px;">
+    <strong>Cómo fijar precio para servicios profesionales</strong>
+    No cobres por hora — cobrá por el resultado. "Mi asesoría cuesta $500/mes" suena a costo. "Mi programa te ayuda a conseguir 10 clientes nuevos en 60 días" suena a inversión. El mismo trabajo, presentado diferente, vale el doble.
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- PLATAFORMAS DE VENTA -->
+<section>
+  <p class="section-num">07 · Plataformas de Venta Digital</p>
+  <h2>Vendé en los<br>mercados donde ya<br><em>está tu cliente.</em></h2>
+  <p>No tenés que construir una audiencia desde cero para vender. Existen plataformas con millones de compradores activos esperando lo que vos tenés. Aprovechalas al máximo.</p>
+
+  <table class="tabla">
+    <thead>
+      <tr>
+        <th>Plataforma</th>
+        <th>Ideal para</th>
+        <th>Clave del éxito</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong style="color:var(--dorado)">Mercado Libre</strong></td>
+        <td>Productos físicos, electrónica, ropa, hogar, servicios.</td>
+        <td>Fotos profesionales, precio competitivo, envío rápido, muchas reseñas positivas.</td>
+      </tr>
+      <tr>
+        <td><strong style="color:var(--dorado)">Tiendanube / Nuvemshop</strong></td>
+        <td>Tu propia tienda online con tu marca. Control total.</td>
+        <td>Ideal para negocios que ya tienen clientes y quieren escalar con identidad propia.</td>
+      </tr>
+      <tr>
+        <td><strong style="color:var(--dorado)">Shopee</strong></td>
+        <td>Productos a precios competitivos, tendencias, nicho joven.</td>
+        <td>Comisiones bajas, buena exposición orgánica, ideal para empezar a vender online.</td>
+      </tr>
+      <tr>
+        <td><strong style="color:var(--dorado)">Facebook Marketplace</strong></td>
+        <td>Ventas locales, productos usados, servicios de zona.</td>
+        <td>Completamente gratuito. Responder rápido y tener perfil real generan confianza inmediata.</td>
+      </tr>
+      <tr>
+        <td><strong style="color:var(--dorado)">Instagram Shopping</strong></td>
+        <td>Productos con identidad visual fuerte, marcas jóvenes.</td>
+        <td>Catálogo integrado en el perfil. El cliente compra sin salir de la app.</td>
+      </tr>
+      <tr>
+        <td><strong style="color:var(--dorado)">Hotmart / Gumroad</strong></td>
+        <td>Cursos, ebooks, plantillas, productos digitales.</td>
+        <td>Ingresos pasivos. Vendés mientras dormís. Cero costo de envío o producción física.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="step-example">
+    <strong>Estrategia multicanal</strong>
+    No pongas todos los huevos en una canasta. Empezá vendiendo en Marketplace y Mercado Libre para generar las primeras ventas. Con esas ganancias, montá tu propia tienda en Tiendanube y empezá a construir tu marca. Las plataformas terceras traen clientes — tu marca propia los fideliza.
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- VENTAS -->
+<section>
+  <p class="section-num">08 · Aprender a Vender</p>
+  <h2>La habilidad que<br><em>cambia todo.</em></h2>
+  <p>Si no sabés vender, no triunfás en los negocios. Punto. No importa cuán bueno sea tu producto o servicio — si no podés comunicar su valor, nadie lo va a comprar.</p>
+  <p>La buena noticia: ya sabés vender. Toda tu vida te estuviste vendiendo. En una entrevista de trabajo, en una primera cita, en una amistad nueva — siempre aplicaste técnicas de ventas sin saberlo. Ahora es momento de hacerlo conscientemente.</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3>Perdé el miedo a preguntar</h3>
+      <p>El primer paso es simplemente atreverse a ofrecer. "¿Te interesaría esto?" — esa pregunta sola ya genera ventas.</p>
+    </div>
+    <div class="card">
+      <h3>Escuchá antes de hablar</h3>
+      <p>El cliente que habla te está dando todas las herramientas para cerrar la venta. Escuchá qué necesita, qué le preocupa, qué quiere lograr.</p>
+    </div>
+    <div class="card">
+      <h3>Vendé resultados, no productos</h3>
+      <p>"No vendo páginas web — ayudo a negocios a conseguir más clientes por internet." Eso es lo que compra la gente: soluciones, no cosas.</p>
+    </div>
+    <div class="card">
+      <h3>Seguí a quien no compró hoy</h3>
+      <p>El 80% de las ventas se cierran después del quinto contacto. La mayoría de los vendedores se rinde al primero. El seguimiento es dinero.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- FINANZAS -->
+<section>
+  <p class="section-num">09 · Finanzas Básicas</p>
+  <h2>Sabé cuánto<br>entrá y cuánto<br><em>sale.</em></h2>
+  <p>No necesitás ser contador para manejar bien las finanzas de tu negocio. Necesitás disciplina y claridad. Estos son los números que tenés que conocer siempre:</p>
+
+  <ul class="styled-list">
+    <li><strong style="color:var(--blanco)">Ingresos mensuales:</strong> todo el dinero que entra al negocio.</li>
+    <li><strong style="color:var(--blanco)">Gastos fijos:</strong> lo que pagás siempre, aunque no vendas nada (alquiler, luz, servicios, sueldos).</li>
+    <li><strong style="color:var(--blanco)">Gastos variables:</strong> lo que varía según cuánto producís o vendés (materias primas, comisiones, publicidad).</li>
+    <li><strong style="color:var(--blanco)">Ganancia neta:</strong> lo que queda después de pagar todo. Ese es el número real.</li>
+    <li><strong style="color:var(--blanco)">Punto de equilibrio:</strong> cuánto tenés que vender para cubrir todos los costos. Por debajo de eso, estás perdiendo dinero.</li>
+  </ul>
+
+  <div class="step-example">
+    <strong>Herramienta mínima</strong>
+    Una planilla de Excel o Google Sheets con dos columnas: entradas y salidas. Revisala cada semana. Lo que no medís, no podés mejorar.
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- LIBROS -->
+<section>
+  <p class="section-num">10 · Para Seguir Creciendo</p>
+  <h2>Los libros que<br><em>cambiaron mi forma</em><br>de ver los negocios.</h2>
+  <p>Estos no son libros de moda — son libros que cambiaron la manera de pensar de miles de emprendedores en todo el mundo. Si empezás por uno, que sea el primero de la lista.</p>
+
+  <div class="libros-grid">
+    <div class="libro">
+      <div class="libro-emoji">🧠</div>
+      <h4>Los Secretos de la Mente Millonaria</h4>
+      <p>T. Harv Eker · Mentalidad financiera — el primero que tenés que leer</p>
+    </div>
+    <div class="libro">
+      <div class="libro-emoji">🎯</div>
+      <h4>CEO MBA Personal</h4>
+      <p>Josh Kaufman · Todo lo que necesitás saber sobre negocios sin ir a la universidad</p>
+    </div>
+    <div class="libro">
+      <div class="libro-emoji">💡</div>
+      <h4>El Hombre Más Rico de Babilonia</h4>
+      <p>George S. Clason · Fundamentos eternos de finanzas personales</p>
+    </div>
+    <div class="libro">
+      <div class="libro-emoji">🚀</div>
+      <h4>Padre Rico, Padre Pobre</h4>
+      <p>Robert Kiyosaki · Mentalidad de activos y pasivos</p>
+    </div>
+    <div class="libro">
+      <div class="libro-emoji">🌊</div>
+      <h4>La Estrategia del Océano Azul</h4>
+      <p>W. Chan Kim · Cómo crear mercados sin competencia y hacer que esta sea irrelevante</p>
+    </div>
+    <div class="libro">
+      <div class="libro-emoji">📖</div>
+      <h4>El Libro Negro del Emprendedor</h4>
+      <p>Fernando Trías de Bes · Los factores reales de éxito y fracaso en los negocios</p>
+    </div>
+    <div class="libro">
+      <div class="libro-emoji">💪</div>
+      <h4>El Poder de Confiar en Ti Mismo</h4>
+      <p>Brian Tracy · Autoconfianza, mentalidad y rendimiento máximo</p>
+    </div>
+    <div class="libro">
+      <div class="libro-emoji">🤝</div>
+      <h4>Cómo Ganar Amigos e Influir sobre las Personas</h4>
+      <p>Dale Carnegie · Ventas, relaciones y liderazgo</p>
+    </div>
+    <div class="libro">
+      <div class="libro-emoji">⚡</div>
+      <h4>The Lean Startup</h4>
+      <p>Eric Ries · Cómo validar un negocio sin gastar de más</p>
+    </div>
+    <div class="libro">
+      <div class="libro-emoji">🔑</div>
+      <h4>Piense y Hágase Rico</h4>
+      <p>Napoleon Hill · El clásico de la mentalidad emprendedora</p>
+    </div>
+  </div>
+</section>
+
+<!-- CIERRE -->
+<div class="cierre">
+  <p class="section-num" style="text-align:center;">Frase Final</p>
+  <h2>Si elegiste ser<br><em>diferente,</em><br>hacé cosas diferentes.</h2>
+  <p>El éxito llega después de años haciendo lo que otros no quieren hacer. No el momento perfecto, no el capital perfecto, no las condiciones perfectas. Vos, hoy, con lo que tenés.</p>
+  <div class="divider" style="margin: 40px auto;"></div>
+  <p style="font-size:13px; letter-spacing:2px; color:#555; text-transform:uppercase;">Solo llega el que comienza.</p>
+  <p style="margin-top: 60px; font-size: 12px; color: #333; letter-spacing: 3px; text-transform: uppercase;">SUCCESS BEGINS WITH CONTROL OF THE MIND</p>
+  <p style="margin-top: 24px;" class="farq-brand">FARQ</p>
+</div>
+
+</body>
+</html>
